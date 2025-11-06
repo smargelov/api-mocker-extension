@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Endpoint Mocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>API Endpoint Mocker</h1>
+
+    <div class="form-section">
+      <h2>Add Mock</h2>
+
+      <div class="form-group">
+        <label for="endpoint">Endpoint (e.g. /v1/accounts)</label>
+        <input type="text" id="endpoint" placeholder="/v1/accounts" />
+      </div>
+
+      <div class="form-group">
+        <label for="response">JSON Response</label>
+        <textarea id="response" rows="6" placeholder='{
+  "data": {
+    "id": 1,
+    "name": "Test Account"
+  }
+}'></textarea>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input type="checkbox" id="enabled" checked />
+          Enable mock
+        </label>
+      </div>
+
+      <button id="addMock" class="btn btn-primary">Add Mock</button>
+    </div>
+
+    <div class="import-export-section">
+      <h2>Import/Export</h2>
+      <div class="import-export-buttons">
+        <button id="exportMocks" class="btn btn-secondary">
+          <span>📤</span> Export Mocks
+        </button>
+        <button id="importMocks" class="btn btn-secondary">
+          <span>📥</span> Import Mocks
+        </button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display: none;" />
+    </div>
+
+    <div class="mocks-section">
+      <h2>Active Mocks</h2>
+      <div id="mocksList" class="mocks-list">
+        <p class="empty-message">No active mocks</p>
+      </div>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "exportDate": "2025-11-06T12:00:00.000Z",
+  "mocks": [
+    {
+      "endpoint": "/v1/accounts",
+      "response": {
+        "data": {
+          "id": 1,
+          "name": "Test Account",
+          "email": "test@example.com",
+          "balance": 1000.50
+        }
+      },
+      "enabled": true
+    },
+    {
+      "endpoint": "/v1/users/me",
+      "response": {
+        "id": 123,
+        "username": "testuser",
+        "firstName": "Test",
+        "lastName": "User",
+        "avatar": "https://example.com/avatar.jpg"
+      },
+      "enabled": true
+    },
+    {
+      "endpoint": "/api/products",
+      "response": {
+        "products": [
+          {
+            "id": 1,
+            "name": "Product 1",
+            "price": 99.99
+          },
+          {
+            "id": 2,
+            "name": "Product 2",
+            "price": 149.99
+          }
+        ],
+        "total": 2
+      },
+      "enabled": false
+    }
+  ]
+}
